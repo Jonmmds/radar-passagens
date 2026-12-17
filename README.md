@@ -1,8 +1,18 @@
 # Radar de Passagens
 
-Planejamento inicial de um radar de preços de passagens aéreas focado em ajudar na dúvida entre comprar agora ou esperar.
+## O que esse projeto faz
 
-## Quem usa a ferramenta
+Este projeto guarda o histórico de preços de rotas aéreas em um banco SQLite local e compara o valor mais recente com a média histórica daquela rota, mostrando se a passagem está barata, normal ou cara. A ideia é ajudar na dúvida entre comprar agora ou esperar sem precisar conferir vários sites todo dia.
+
+Exemplo prático do que o usuário vê ao consultar uma rota:
+
+```text
+Rota: GRU -> GIG | Preço atual: R$ 643,07
+Média histórica: R$ 755,72 (-14,9%) | Status: Bom preço (abaixo do normal)
+Menor valor recente: R$ 574,16 | Tendência: estável nos últimos dias
+```
+
+## Quem é o usuário
 
 Dois perfis sentem essa dor de perto. O primeiro é o viajante ocasional, alguém com orçamento mais apertado que viaja a lazer ou para visitar família, não acompanha preços de voo todo dia e trava na hora de decidir se o valor de hoje vale a pena. O segundo é quem trabalha vendendo viagens para clientes e precisa conferir rápido se uma tarifa está boa para montar um orçamento seguro.
 
