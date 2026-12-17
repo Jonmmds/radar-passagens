@@ -23,3 +23,20 @@ Para transformar isso em um critério objetivo neste início, a regra fica simpl
 ## O que pode dar errado se a ferramenta errar
 
 Se a ferramenta disser que um preço está ótimo quando na verdade está caro, o viajante perde dinheiro achando que fez bom negócio, quem vende viagens passa um orçamento ruim para o cliente e ambos perdem a confiança no radar na hora. O erro oposto também prejudica: chamar uma tarifa boa de cara faz a pessoa esperar demais, o voo subir de faixa e a oportunidade passar. Por isso a tela precisa deixar transparente de onde veio o aviso, mostrando a faixa típica e o histórico usado na comparação.
+
+## Modelagem do banco de dados
+
+
+Para organizar o histórico sem repetir informações fixas em toda linha, o banco foi desenhado em três tabelas ligadas em cadeia (`rotas -> voos -> precos`):
+
+- **`rotas`:** `id` (PK), `origem`, `destino`
+- **`voos`:** `id` (PK), `rota_id` (FK para `rotas.id`), `companhia`, `numero_voo`
+- **`precos`:** `id` (PK), `voo_id` (FK para `voos.id`), `data`, `preco`
+
+```text
+
+rotas (1) ----< (N) voos (1) ----< (N) precos
+
+```
+
+Uma rota pode ter vários voos de companhias diferentes, e cada voo acumula vários registros de preço ao longo dos dias. Usando chaves estrangeiras (`rota_id` e `voo_id`), evitamos repetir origem, destino, companhia e número do voo em cada coleta diária, o que reduz erros de digitação e facilita consultas e atualizações. Como a tabela `voos` usa um `id` próprio como chave primária, mesmo quando um `numero_voo` se repete em rotas diferentes nos dados fictícios, cada registro fica separado sem conflito.
